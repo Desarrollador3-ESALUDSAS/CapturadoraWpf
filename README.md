@@ -169,11 +169,7 @@ Script PowerShell que:
 
 ## 🔮 Extensiones futuras
 
-- Captura mediante DXGI Desktop Duplication
-- Grabación de video
-- Firmado digital de imágenes
-- Soporte multi-monitor
-- Logs estructurados
+- Todo
 
 ---
 

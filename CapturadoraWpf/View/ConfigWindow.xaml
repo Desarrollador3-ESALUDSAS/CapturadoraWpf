@@ -1,0 +1,81 @@
+﻿<Window x:Class="CapturadoraWpf.ConfigWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Configuración · Capturador de imágenes Esalud" Height="617" Width="490" WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="12">
+        <!-- FOOTER -->
+        <Border DockPanel.Dock="Bottom" Padding="12,10" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0" Background="White">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancelar" Style="{StaticResource SecondaryButton}" Width="120" Margin="0,0,8,0" Click="Cancel_Click" Height="41"/>
+                <Button Content="Guardar" Style="{StaticResource PrimaryButton}" Width="120" Click="Save_Click"/>
+            </StackPanel>
+        </Border>
+        <!-- TABS -->
+        <TabControl Height="471">
+            <!-- TAB 1 : VENTANA -->
+            <TabItem Header="Captura">
+                <StackPanel Margin="16">
+                    <TextBlock Text="Fuente de captura" Style="{StaticResource TitleText}" Margin="0,0,0,12"/>
+                    <RadioButton x:Name="CameraRadio" Content="Cámara (recomendado)" Margin="0,0,0,6" Checked="CaptureSourceChanged"/>
+                    <!-- Selección de cámara -->
+                    <Border Style="{StaticResource InputContainer}" Margin="20,0,0,12">
+                        <ComboBox x:Name="CamerasCombo" DisplayMemberPath="Name" Height="28"/>
+                    </Border>
+                    <RadioButton x:Name="WindowRadio" Content="Ventana" Margin="0,0,0,6" Checked="CaptureSourceChanged"/>
+                    <TextBlock Text="Seleccione ventana disponible" Style="{StaticResource SubtitleText}" Margin="20,4,0,4"/>
+                    <Border Style="{StaticResource InputContainer}" Margin="20,0,0,0">
+                        <ComboBox x:Name="WindowsCombo" DisplayMemberPath="Title" IsEnabled="False" Height="28"/>
+                    </Border>
+                </StackPanel>
+            </TabItem>
+            <!-- TAB 2 : BASE DE DATOS -->
+            <TabItem Header="Base de Datos">
+                <StackPanel Margin="16">
+                    <TextBlock Text="Conexión a base de datos" Style="{StaticResource TitleText}" Margin="0,0,0,12"/>
+                    <!-- Servidor -->
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Servidor" Style="{StaticResource SubtitleText}"/>
+                        <Border Style="{StaticResource InputContainer}">
+                            <TextBox x:Name="DbServer"/>
+                        </Border>
+                    </StackPanel>
+                    <!-- Usuario -->
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Usuario" Style="{StaticResource SubtitleText}"/>
+                        <Border Style="{StaticResource InputContainer}">
+                            <TextBox x:Name="DbUser"/>
+                        </Border>
+                    </StackPanel>
+                    <!-- Contraseña -->
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Contraseña" Style="{StaticResource SubtitleText}"/>
+                        <Border Style="{StaticResource InputContainer}">
+                            <PasswordBox x:Name="DbPassword"/>
+                        </Border>
+                    </StackPanel>
+                    <!-- DB -->
+                    <StackPanel Margin="0,0,0,16">
+                        <TextBlock Text="Base de datos" Style="{StaticResource SubtitleText}"/>
+                        <Border Style="{StaticResource InputContainer}">
+                            <TextBox x:Name="DbName"/>
+                        </Border>
+                    </StackPanel>
+                    <Button Content="Probar conexión" Style="{StaticResource SecondaryButton}" Width="180" HorizontalAlignment="Center" Click="TestDbConnection_Click" Height="38"/>
+                </StackPanel>
+            </TabItem>
+            <!-- TAB 3 : GENERAL -->
+            <TabItem Header="General">
+                <StackPanel Margin="16">
+                    <TextBlock Text="Ruta para almacenar imágenes" Style="{StaticResource SubtitleText}" Margin="0,0,0,6"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource InputContainer}" Height="55" VerticalAlignment="Top" Grid.ColumnSpan="2" Margin="0,0,-11,0">
+                            <TextBox x:Name="ImagesPath" IsReadOnly="True" Margin="0,0,-9,0"/>
+                        </Border>
+                        <Button Content="Seleccionar" Height="40" Style="{StaticResource SecondaryButton}" Margin="327,8,0,19" Click="BrowseImagesPath_Click"/>
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
